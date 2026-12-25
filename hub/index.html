@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PersonalHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div class="logo">✳ personal<span>hub</span></div>
+        <div class="header-date" id="todayLabel"></div>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab active" data-page="tasks">Мои дела</button>
+        <button class="tab" data-page="body">Моё тело</button>
+        <button class="tab" data-page="reminders">Напоминания</button>
+        <button class="tab" data-page="appearance">Внешний вид</button>
+        <div id="customTabButtons"></div>
+        <button class="add-tab" id="addSectionBtn">＋</button>
+    </nav>
+
+    <main>
+
+        <!-- МОИ ДЕЛА -->
+        <section class="page active" id="page-tasks">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ТВОЙ ПЛАН</p>
+                    <h1>Мои дела</h1>
+                    <p class="muted">Всё важное — в одном месте.</p>
+                </div>
+                <button class="primary-btn" id="addTaskBtn">＋ Добавить дело</button>
+            </div>
+
+            <div class="calendar-card">
+                <div class="calendar-head">
+                    <button class="icon-btn" id="prevMonth">‹</button>
+                    <h2 id="monthTitle"></h2>
+                    <button class="icon-btn" id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span>Пн</span><span>Вт</span><span>Ср</span>
+                    <span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+
+            <div class="section-head">
+                <div>
+                    <h2 id="selectedDateTitle">Задачи на сегодня</h2>
+                    <p class="muted">Отметь выполненное — оно зачеркнётся.</p>
+                </div>
+            </div>
+
+            <div class="task-list" id="taskList"></div>
+        </section>
+
+
+        <!-- МОЁ ТЕЛО -->
+        <section class="page" id="page-body">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ЗАБОТА О СЕБЕ</p>
+                    <h1>Моё тело</h1>
+                    <p class="muted">Маленькие шаги складываются в результат.</p>
+                </div>
+            </div>
+
+            <div class="subtabs">
+                <button class="subtab active" data-body="nutrition">Питание</button>
+                <button class="subtab" data-body="training">Тренировки</button>
+                <button class="subtab" data-body="stats">Мои показатели</button>
+            </div>
+
+
+            <!-- ПИТАНИЕ -->
+            <div class="body-panel active" id="body-nutrition">
+
+                <div class="stats-grid three">
+                    <article class="metric-card">
+                        <span>Калории</span>
+                        <strong id="kcalTotal">0</strong>
+                        <small id="kcalGoalLabel">цель не задана</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Белки</span>
+                        <strong id="proteinTotal">0 г</strong>
+                        <small id="proteinGoalLabel">цель не задана</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Жиры / углеводы</span>
+                        <strong id="fatCarbTotal">0 / 0 г</strong>
+                        <small>съедено за день</small>
+                    </article>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Дневная цель</h2>
+                            <p class="muted">Значения можно менять в любой момент.</p>
+                        </div>
+                    </div>
+
+                    <div class="goal-row">
+                        <label>Ккал
+                            <input id="goalKcal" type="number" min="0">
+                        </label>
+
+                        <label>Белки, г
+                            <input id="goalProtein" type="number" min="0">
+                        </label>
+
+                        <label>Жиры, г
+                            <input id="goalFat" type="number" min="0">
+                        </label>
+
+                        <label>Углеводы, г
+                            <input id="goalCarbs" type="number" min="0">
+                        </label>
+
+                        <button class="soft-btn" id="saveGoals">Сохранить цели</button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Добавить еду</h2>
+                            <p class="muted">Найди продукт или внеси данные вручную.</p>
+                        </div>
+                    </div>
+
+                    <div class="search-row">
+                        <input id="foodSearch" placeholder="Например, творог, банан, овсянка">
+                        <button class="primary-btn" id="searchFoodBtn">Найти</button>
+                    </div>
+
+                    <div id="foodResults" class="food-results"></div>
+
+                    <div class="manual-grid">
+                        <label>Название
+                            <input id="foodName" placeholder="Название продукта">
+                        </label>
+
+                        <label>Количество, г
+                            <input id="foodGrams" type="number" min="1" value="100">
+                        </label>
+
+                        <label>Ккал на 100 г
+                            <input id="foodKcal" type="number" min="0" step="0.1">
+                        </label>
+
+                        <label>Белки на 100 г
+                            <input id="foodProtein" type="number" min="0" step="0.1">
+                        </label>
+
+                        <label>Жиры на 100 г
+                            <input id="foodFat" type="number" min="0" step="0.1">
+                        </label>
+
+                        <label>Углеводы на 100 г
+                            <input id="foodCarbs" type="number" min="0" step="0.1">
+                        </label>
+                    </div>
+
+                    <button class="primary-btn" id="addFoodBtn">Добавить в дневник</button>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Вода</h2>
+                            <p class="muted">Добавляй выпитое количество.</p>
+                        </div>
+                        <strong id="waterTotal">0 мл</strong>
+                    </div>
+
+                    <div class="water-actions">
+                        <button class="soft-btn" data-water="150">＋ 150 мл</button>
+                        <button class="soft-btn" data-water="250">＋ 250 мл</button>
+                        <button class="soft-btn" data-water="500">＋ 500 мл</button>
+                        <input id="waterCustom" type="number" min="1" placeholder="Другое, мл">
+                        <button class="soft-btn" id="addWaterCustom">Добавить</button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-head">
+                        <h2>Сегодня в дневнике</h2>
+                    </div>
+                    <div id="foodLog" class="log-list"></div>
+                </div>
+
+            </div>
+
+
+            <!-- ТРЕНИРОВКИ -->
+            <div class="body-panel" id="body-training">
+
+                <div class="content-card">
+                    <h2>Расписание тренировок</h2>
+                    <p class="muted">Выбери дни, когда планируешь заниматься.</p>
+
+                    <div class="weekday-picker" id="weekdayPicker"></div>
+
+                    <div class="training-form">
+                        <label>Дата
+                            <input id="trainingDate" type="date">
+                        </label>
+
+                        <label>Время начала
+                            <input id="trainingTime" type="time">
+                        </label>
+
+                        <label>Длительность, мин
+                            <input id="trainingDuration" type="number" min="1">
+                        </label>
+
+                        <label>Тренировка
+                            <input id="trainingName" placeholder="Например, ноги и ягодицы">
+                        </label>
+                    </div>
+
+                    <button class="primary-btn" id="addTrainingBtn">＋ Записать тренировку</button>
+                </div>
+
+                <div class="stats-grid three">
+                    <article class="metric-card">
+                        <span>Тренировок</span>
+                        <strong id="trainingCount">0</strong>
+                        <small>всего записано</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Время</span>
+                        <strong id="trainingMinutes">0</strong>
+                        <small>минут активности</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Уровень</span>
+                        <strong id="trainingLevel">1</strong>
+                        <small id="trainingPoints">0 баллов</small>
+                    </article>
+                </div>
+
+                <div class="content-card">
+                    <h2>Мои достижения</h2>
+                    <p class="muted">Каждая тренировка приближает к следующей награде.</p>
+                    <div id="achievements" class="achievement-grid"></div>
+                </div>
+
+                <div class="content-card">
+                    <h2>История тренировок</h2>
+                    <div id="trainingLog" class="log-list"></div>
+                </div>
+
+            </div>
+
+
+            <!-- ПОКАЗАТЕЛИ -->
+            <div class="body-panel" id="body-stats">
+
+                <div class="content-card">
+                    <h2>Мои показатели</h2>
+                    <p class="muted">Записывай измерения и наблюдай за динамикой.</p>
+
+                    <div class="manual-grid">
+                        <label>Дата
+                            <input id="measureDate" type="date">
+                        </label>
+
+                        <label>Вес, кг
+                            <input id="measureWeight" type="number" step="0.1">
+                        </label>
+
+                        <label>Талия, см
+                            <input id="measureWaist" type="number" step="0.1">
+                        </label>
+
+                        <label>Бёдра, см
+                            <input id="measureHips" type="number" step="0.1">
+                        </label>
+
+                        <label>Грудь, см
+                            <input id="measureChest" type="number" step="0.1">
+                        </label>
+
+                        <label>Рука, см
+                            <input id="measureArm" type="number" step="0.1">
+                        </label>
+
+                        <label>Нога, см
+                            <input id="measureLeg" type="number" step="0.1">
+                        </label>
+                    </div>
+
+                    <button class="primary-btn" id="saveMeasureBtn">Сохранить показатели</button>
+                </div>
+
+                <div class="content-card">
+                    <h2>История измерений</h2>
+                    <div id="measureLog" class="log-list"></div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- НАПОМИНАНИЯ -->
+        <section class="page" id="page-reminders">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">НЕ ЗАБЫТЬ</p>
+                    <h1>Напоминания</h1>
+                    <p class="muted">Лекарства, важные даты и регулярные дела.</p>
+                </div>
+
+                <button class="primary-btn" id="addReminderBtn">＋ Добавить</button>
+            </div>
+
+            <div class="content-card">
+                <div id="reminderList" class="task-list"></div>
+            </div>
+
+            <p class="note">
+                Напоминания сохраняются в приложении. Для системных уведомлений
+                при закрытом приложении потребуется отдельная настройка устройства.
+            </p>
+        </section>
+
+
+        <!-- ВНЕШНИЙ ВИД -->
+        <section class="page" id="page-appearance">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО</p>
+                    <h1>Внешний вид</h1>
+                    <p class="muted">Выбери настроение своего PersonalHub.</p>
+                </div>
+            </div>
+
+            <div class="theme-grid">
+
+                <button class="theme-choice" data-theme="pink">
+                    <span class="theme-preview pink-preview"></span>
+                    <strong>Нежно-розовая</strong>
+                    <small>Мягкая и воздушная</small>
+                </button>
+
+                <button class="theme-choice" data-theme="beige">
+                    <span class="theme-preview beige-preview"></span>
+                    <strong>Бежевая</strong>
+                    <small>Тёплая и спокойная</small>
+                </button>
+
+                <button class="theme-choice" data-theme="coffee">
+                    <span class="theme-preview coffee-preview"></span>
+                    <strong>Кофейная</strong>
+                    <small>Глубокая и уютная</small>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- ПОЛЬЗОВАТЕЛЬСКИЙ РАЗДЕЛ -->
+        <section class="page" id="page-custom">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ТВОЁ ЛИЧНОЕ</p>
+                    <h1 id="customPageTitle">Мой раздел</h1>
+                    <p class="muted">Свободное пространство для заметок.</p>
+                </div>
+
+                <button class="danger-ghost" id="deleteCustomBtn">Удалить раздел</button>
+            </div>
+
+            <div class="content-card">
+                <textarea
+                    id="customNotes"
+                    class="notes-area"
+                    placeholder="Записывай сюда всё, что хочется сохранить..."
+                ></textarea>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>personalhub · твоё пространство, твои правила</footer>
+
+</div>
+
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<dialog id="modal">
+    <form method="dialog" class="modal-card" id="modalForm">
+
+       <button class="modal-close" type="submit" value="cancel" formnovalidate>×</button>
+        <p class="eyebrow" id="modalEyebrow">НОВОЕ</p>
+        <h2 id="modalTitle">Добавить</h2>
+
+        <div id="modalFields"></div>
+
+        <div class="modal-actions">
+            <button class="soft-btn" value="cancel">Отмена</button>
+            <button class="primary-btn" id="modalSave" value="default">Сохранить</button>
+        </div>
+
+    </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
